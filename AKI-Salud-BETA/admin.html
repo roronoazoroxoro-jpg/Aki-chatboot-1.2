@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKI - Panel Administrativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-logo">
+                <i class="fas fa-heartbeat"></i> AKI
+            </div>
+            <div class="admin-title">
+                <h1>Panel Administrativo</h1>
+                <p>Gestión de Consultas y Afiliados</p>
+            </div>
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </header>
+
+        <div class="admin-content">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <nav class="sidebar-menu">
+                    <button class="menu-item active" data-section="dashboard">
+                        <i class="fas fa-chart-pie"></i> Dashboard
+                    </button>
+                    <button class="menu-item" data-section="consultations">
+                        <i class="fas fa-stethoscope"></i> Consultas
+                    </button>
+                    <button class="menu-item" data-section="users">
+                        <i class="fas fa-users"></i> Afiliados
+                    </button>
+                    <button class="menu-item" data-section="recipes">
+                        <i class="fas fa-prescription-bottle"></i> Recetas
+                    </button>
+                    <button class="menu-item" data-section="documents">
+                        <i class="fas fa-file-medical"></i> Documentos
+                    </button>
+                    <button class="menu-item" data-section="reports">
+                        <i class="fas fa-file-alt"></i> Reportes
+                    </button>
+                    <button class="menu-item" data-section="verifications">
+                        <i class="fas fa-id-badge"></i> Verificaciones
+                    </button>
+                       <li><a href="#" id="migrateLocalBtn">Migrar datos locales</a></li>
+                </nav>
+            </aside>
+
+            <!-- Contenido Principal -->
+            <main class="admin-main">
+                <!-- Dashboard -->
+                <section id="dashboard-section" class="admin-section active">
+                    <h2>Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon consultation">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <div class="stat-content">
+                                <p>Consultas Totales</p>
+                                <h3 id="totalConsultations">0</h3>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon users">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <p>Afiliados Registrados</p>
+                                <h3 id="totalUsers">0</h3>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon documents">
+                                <i class="fas fa-file"></i>
+                            </div>
+                            <div class="stat-content">
+                                <p>Documentos Cargados</p>
+                                <h3 id="totalDocuments">0</h3>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon recipes">
+                                <i class="fas fa-prescription-bottle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <p>Recetas Vendidas</p>
+                                <h3 id="totalRecipes">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-section">
+                        <h3>Consultas Recientes</h3>
+                        <div class="recent-list" id="recentConsultations">
+                            <!-- Se llenará dinámicamente -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Consultas -->
+                <section id="consultations-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Gestión de Consultas</h2>
+                        <div class="search-bar">
+                            <input type="text" id="consultationSearch" placeholder="Buscar por usuario o DNI...">
+                            <button class="btn-search"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    <div class="consultations-list" id="consultationsList">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </section>
+
+                <!-- Afiliados -->
+                <section id="users-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Afiliados</h2>
+                        <div class="search-bar">
+                            <input type="text" id="userSearch" placeholder="Buscar afiliado...">
+                            <button class="btn-search"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    <div class="users-grid" id="usersGrid">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </section>
+
+                <!-- Recetas -->
+                <section id="recipes-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Catálogo de Recetas</h2>
+                        <button class="btn-add-recipe" id="addRecipeBtn">
+                            <i class="fas fa-plus"></i> Agregar Receta
+                        </button>
+                    </div>
+                    <div class="recipes-grid" id="recipesGrid">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </section>
+
+                <!-- Documentos -->
+                <section id="documents-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Documentos Médicos</h2>
+                        <div class="search-bar">
+                            <input type="text" id="documentSearch" placeholder="Buscar documentos...">
+                            <button class="btn-search"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    <div class="documents-grid" id="documentsGrid">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </section>
+
+                <!-- Reportes -->
+                <section id="reports-section" class="admin-section">
+                    <h2>Reportes</h2>
+                    <div class="reports-container">
+                        <button class="btn-report" id="reportConsultations">
+                            <i class="fas fa-chart-bar"></i> Reporte de Consultas
+                        </button>
+                        <button class="btn-report" id="reportRecipes">
+                            <i class="fas fa-chart-line"></i> Reporte de Recetas Vendidas
+                        </button>
+                        <button class="btn-report" id="reportDocuments">
+                            <i class="fas fa-chart-pie"></i> Reporte de Documentos
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Verificaciones -->
+                <section id="verifications-section" class="admin-section">
+                    <div class="section-header">
+                        <h2>Verificaciones Faciales</h2>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <button id="refreshVerifications" class="btn-primary">Actualizar</button>
+                            <button id="deleteAllVerifications" class="btn-secondary">Eliminar todas</button>
+                        </div>
+                    </div>
+                    <div class="verifications-list" id="verificationsList">
+                        <table style="width:100%; border-collapse: collapse;">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Usuario</th>
+                                    <th>Email</th>
+                                    <th>Imagen</th>
+                                    <th>Verificado</th>
+                                    <th>Fecha</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="verificationsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal para detalles de consulta -->
+    <div class="modal" id="consultationModal">
+        <div class="modal-content">
+            <button class="btn-close" id="closeModal"><i class="fas fa-times"></i></button>
+            <div id="consultationDetail"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

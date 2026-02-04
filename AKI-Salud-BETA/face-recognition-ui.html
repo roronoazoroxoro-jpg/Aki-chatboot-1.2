@@ -1,0 +1,80 @@
+<!-- Modal de Reconocimiento Facial -->
+<div id="faceRecognitionModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 30px; border-radius: 15px; max-width: 500px; width: 90%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+        <h2 style="color: #28a745; margin-bottom: 20px;">🔐 Verificación Biométrica</h2>
+        
+        <div id="cameraContainer" style="margin-bottom: 20px;">
+            <video id="faceVideo" style="width: 100%; height: auto; border-radius: 10px; background: #000; display: none;"></video>
+            <canvas id="faceCanvas" style="display: none;"></canvas>
+            <div id="cameraPlaceholder" style="width: 100%; height: 300px; background: #f0f0f0; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #999;">
+                <i class="fas fa-video" style="font-size: 3rem;"></i>
+            </div>
+        </div>
+
+        <p id="faceStatus" style="color: #666; margin-bottom: 20px; font-size: 14px;">
+            Por favor, posiciona tu cara frente a la cámara
+        </p>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button id="startFaceBtn" class="btn-primary" style="flex: 1;">
+                <i class="fas fa-camera"></i> Iniciar Cámara
+            </button>
+            <button id="captureFaceBtn" class="btn-primary" style="flex: 1; background-color: #28a745; display: none;">
+                <i class="fas fa-check"></i> Capturar Rostro
+            </button>
+        </div>
+
+        <button id="closeFaceModalBtn" class="option-button" style="width: 100%; background-color: #95a5a6;">
+            <i class="fas fa-times"></i> Cancelar
+        </button>
+    </div>
+</div>
+
+<!-- Modal de Escaneo de Documento -->
+<div id="documentScanModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 30px; border-radius: 15px; max-width: 500px; width: 90%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+        <h2 style="color: #28a745; margin-bottom: 20px;">📄 Escanear Documento de Identidad</h2>
+        
+        <p style="color: #666; margin-bottom: 15px; font-size: 14px;">
+            Escanea tu cédula o documento de identidad para verificar tu identidad
+        </p>
+
+        <div id="documentContainer" style="margin-bottom: 20px;">
+            <video id="documentVideo" style="width: 100%; height: auto; border-radius: 10px; background: #000; display: none;"></video>
+            <canvas id="documentCanvas" style="display: none;"></canvas>
+            <div id="documentPlaceholder" style="width: 100%; height: 300px; background: #f0f0f0; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #999; flex-direction: column; gap: 10px;">
+                <i class="fas fa-id-card" style="font-size: 3rem;"></i>
+                <p>Cámara lista</p>
+            </div>
+        </div>
+
+        <p id="documentStatus" style="color: #666; margin-bottom: 20px; font-size: 14px;">
+            Alinea tu documento en el centro
+        </p>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button id="startDocBtn" class="btn-primary" style="flex: 1;">
+                <i class="fas fa-camera"></i> Iniciar Cámara
+            </button>
+            <button id="captureDocBtn" class="btn-primary" style="flex: 1; background-color: #28a745; display: none;">
+                <i class="fas fa-check"></i> Capturar Documento
+            </button>
+        </div>
+
+        <button id="closeDocModalBtn" class="option-button" style="width: 100%; background-color: #95a5a6;">
+            <i class="fas fa-times"></i> Cancelar
+        </button>
+    </div>
+</div>
+
+<!-- Resultado de Validación -->
+<div id="validationResultModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 30px; border-radius: 15px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+        <div id="validationIcon" style="font-size: 4rem; margin-bottom: 20px;"></div>
+        <h2 id="validationTitle" style="color: #28a745; margin-bottom: 10px;"></h2>
+        <p id="validationMessage" style="color: #666; margin-bottom: 20px;"></p>
+        <button id="closeValidationBtn" class="btn-primary" style="width: 100%; background-color: #28a745;">
+            <i class="fas fa-check"></i> Entendido
+        </button>
+    </div>
+</div>

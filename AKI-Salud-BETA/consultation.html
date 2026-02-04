@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKI - Consulta Médica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="chat-header-content">
+                <div class="chat-logo">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="chat-info">
+                    <h1>AKI - Salud</h1>
+                    <p id="userGreeting">Bienvenido</p>
+                </div>
+            </div>
+            <div class="chat-controls">
+                <button class="btn-menu" id="menuBtn" title="Volver al menú">
+                    <i class="fas fa-bars"></i> Menú
+                </button>
+                <button class="btn-voice-toggle" id="voiceToggleBtn" title="Activar/Desactivar Voz">
+                    <i class="fas fa-volume-mute"></i>
+                </button>
+                <button class="btn-logout" id="logoutBtn" title="Cerrar sesión">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Área de Chat -->
+        <div class="chat-area">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Los mensajes se agregarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Opciones -->
+        <div class="chat-options" id="chatOptions">
+            <!-- Las opciones se agregarán dinámicamente -->
+        </div>
+
+        <!-- Sección de Documentos -->
+        <div class="documents-section" id="documentsSection" style="display: none;">
+            <div class="documents-header">
+                <h3><i class="fas fa-file-upload"></i> Cargar Documentación Médica</h3>
+                <p>Sube tus documentos (análisis, recetas, informes, etc.)</p>
+            </div>
+            <div class="documents-upload">
+                <input type="file" id="documentInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <label for="documentInput" class="btn-upload">
+                    <i class="fas fa-cloud-upload-alt"></i> Seleccionar Archivos
+                </label>
+            </div>
+            <div class="documents-list" id="documentsList"></div>
+            <button class="btn-continue-docs" id="continueDocsBtn">
+                <i class="fas fa-check"></i> Continuar
+            </button>
+        </div>
+
+        <!-- Sección de Resumen y Envío -->
+        <div class="summary-section" id="summarySection" style="display: none;">
+            <div class="summary-content" id="summaryContent"></div>
+            <div class="summary-actions">
+                <button class="btn-edit" id="editBtn">
+                    <i class="fas fa-edit"></i> Editar
+                </button>
+                <button class="btn-submit" id="submitBtn">
+                    <i class="fas fa-check-circle"></i> Enviar Consulta
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal de carga -->
+        <div class="loading-modal" id="loadingModal">
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

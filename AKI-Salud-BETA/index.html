@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKI - Plataforma de Salud Integral | BETA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- EmailJS para enviar correos -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-gradient-bg"></div>
+        <div class="auth-wrapper">
+            <!-- Logo y Branding -->
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h1>AKI</h1>
+                <p class="auth-subtitle">Plataforma de Salud Integral</p>
+                <p class="auth-version">VERSIÓN BETA</p>
+            </div>
+
+            <!-- Toggle Registro/Login -->
+            <div class="auth-toggle">
+                <button class="toggle-btn active" id="loginToggle">Iniciar Sesión</button>
+                <button class="toggle-btn" id="registerToggle">Crear Cuenta</button>
+            </div>
+
+            <!-- Formulario de Login -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <div class="password-group">
+                        <input type="password" id="loginPassword" placeholder="Tu contraseña" required>
+                        <button type="button" class="btn-toggle-password" id="loginTogglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Entrar</button>
+                <div style="margin-top: 10px; text-align: center;">
+                    <button type="button" id="useFacialLogin" class="btn-facial" style="background-color: #004a99; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; display: none;" title="Disponible después de enrolar tu rostro">
+                        <i class="fas fa-fingerprint"></i> Ingresar con Reconocimiento Facial
+                    </button>
+                </div>
+                <div style="margin-top: 10px; text-align: center;">
+                    <a href="#" id="forgotPasswordLink" style="color: #28a745; text-decoration: none; font-size: 14px;">¿Olvidaste tu contraseña?</a>
+                </div>
+            </form>
+
+            <!-- Oferta para enrolar reconocimiento facial tras registro -->
+            <div id="faceEnrollOffer" style="display:none; text-align:center; margin-top:10px;">
+                <p style="color:#444;">¿Deseas registrar tu rostro para iniciar sesión más rápido?</p>
+                <button type="button" id="startFacialEnrollBtn" class="btn-primary" style="background-color:#28a745;">Registrar Rostro Ahora</button>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regName">Nombre Completo</label>
+                        <input type="text" id="regName" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regDNI">DNI/Cédula</label>
+                        <input type="text" id="regDNI" placeholder="Ej: 12345678" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Teléfono</label>
+                        <input type="tel" id="regPhone" placeholder="+54 9 3765..." required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Contraseña</label>
+                    <div class="password-group">
+                        <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" required>
+                        <button type="button" class="btn-toggle-password" id="regTogglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regAge">Edad (años)</label>
+                    <input type="number" id="regAge" placeholder="Ej: 65" min="0" max="120">
+                </div>
+
+                <label class="form-checkbox">
+                    <input type="checkbox" id="regTerms" required>
+                    Acepto los términos y condiciones
+                </label>
+
+                <button type="submit" class="btn-primary">Crear Cuenta</button>
+            </form>
+
+            <!-- Formulario de Recuperación de Contraseña (Paso 1: Solicitar Código) -->
+            <form id="forgotPasswordForm" class="auth-form" style="display: none;">
+                <h3 style="text-align: center; color: #28a745; margin-bottom: 20px;">Recuperar Contraseña</h3>
+                <p style="text-align: center; font-size: 14px; color: #666; margin-bottom: 20px;">
+                    Ingresa tu email y te enviaremos un código de verificación
+                </p>
+                <div class="form-group">
+                    <label for="forgotEmail">Email</label>
+                    <input type="email" id="forgotEmail" placeholder="tu@email.com" required>
+                </div>
+                <button type="submit" class="btn-primary">Enviar Código de Verificación</button>
+                <div style="margin-top: 10px; text-align: center;">
+                    <a href="#" id="backToLoginLink" style="color: #28a745; text-decoration: none; font-size: 14px;">Volver a Iniciar Sesión</a>
+                </div>
+            </form>
+
+            <!-- Formulario de Cambio de Contraseña (Paso 2: Validar Código y Cambiar) -->
+            <form id="changePasswordForm" class="auth-form" style="display: none;">
+                <h3 style="text-align: center; color: #28a745; margin-bottom: 20px;">Cambiar Contraseña</h3>
+                <p style="text-align: center; font-size: 14px; color: #666; margin-bottom: 20px;">
+                    Ingresa el código que recibiste en tu email
+                </p>
+                <div class="form-group">
+                    <label for="verificationCode">Código de Verificación</label>
+                    <input type="text" id="verificationCode" placeholder="Ej: ABC123DEF" maxlength="9" style="text-transform: uppercase;" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Nueva Contraseña</label>
+                    <div class="password-group">
+                        <input type="password" id="newPassword" placeholder="Mínimo 6 caracteres" required>
+                        <button type="button" class="btn-toggle-password" id="newPasswordToggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar Contraseña</label>
+                    <div class="password-group">
+                        <input type="password" id="confirmPassword" placeholder="Confirma tu contraseña" required>
+                        <button type="button" class="btn-toggle-password" id="confirmPasswordToggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Actualizar Contraseña</button>
+                <div style="margin-top: 10px; text-align: center;">
+                    <a href="#" id="backToForgotLink" style="color: #28a745; text-decoration: none; font-size: 14px;">Solicitar Nuevo Código</a>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <p>© 2026 AKI - Plataforma de Salud Integral | Versión BETA</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Capturar Selfie (Reconocimiento Facial) -->
+    <div id="faceRecognitionModal" class="facial-modal" style="display: none;">
+        <div class="facial-modal-content">
+            <div class="facial-modal-header">
+                <h2><i class="fas fa-camera"></i> Capturar Rostro</h2>
+                <button type="button" id="closeFaceModalBtn" class="facial-modal-close">×</button>
+            </div>
+            <div class="facial-modal-body">
+                <p class="facial-instructions">Posiciónate frente a la cámara y asegúrate de que tu rostro sea claramente visible.</p>
+                <div class="facial-camera-container">
+                    <div id="cameraPlaceholder" style="width:100%; max-width:400px; display:flex; align-items:center; justify-content:center;">
+                        <button type="button" id="startFaceBtn" class="btn-primary" style="background-color:#2196F3; padding:10px 16px; border-radius:6px;">
+                            <i class="fas fa-play"></i> Iniciar Cámara
+                        </button>
+                    </div>
+                    <video id="faceVideo" autoplay playsinline style="width: 100%; max-width: 400px; border-radius: 10px; display:none;"></video>
+                    <canvas id="faceCanvas" style="display: none;"></canvas>
+                </div>
+                <div class="facial-status" id="faceStatus" style="margin-top: 15px; text-align: center; color: #666; min-height: 20px;"></div>
+            </div>
+            <div class="facial-modal-footer">
+                <button type="button" id="captureFaceBtn" class="btn-primary" style="background-color: #28a745; display:none;">
+                    <i class="fas fa-camera"></i> Capturar Rostro
+                </button>
+                <button type="button" id="captureFaceLoginBtn" class="btn-primary" style="background-color: #ff5722; display:none;">
+                    <i class="fas fa-sign-in-alt"></i> Usar para Ingresar
+                </button>
+                <button type="button" class="btn-secondary" id="cancelFaceBtn" style="background-color: #6c757d; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Documento scanner eliminado por solicitud: solo reconocimiento facial activo -->
+
+    <!-- Modal para Resultado de Validación -->
+    <div id="validationResultModal" class="facial-modal" style="display: none;">
+        <div class="facial-modal-content" style="max-width: 400px;">
+            <div class="facial-modal-header">
+                <h2><i class="fas fa-check-circle"></i> Resultado de Validación</h2>
+                <button type="button" id="closeValidationBtn" class="facial-modal-close">×</button>
+            </div>
+            <div class="facial-modal-body" style="text-align: center;">
+                <div id="validationIcon" style="font-size: 60px; margin: 20px 0;"></div>
+                <h3 id="validationTitle" style="color: #28a745; margin: 15px 0;"></h3>
+                <p id="validationMessage" style="color: #666; margin: 10px 0;"></p>
+                <div id="validationDetails" style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; margin-top: 15px; font-size: 13px; color: #666; text-align: left; display: none;">
+                    <strong>Detalles:</strong><br>
+                    <span id="distanceDetail"></span>
+                </div>
+            </div>
+            <div class="facial-modal-footer">
+                <button type="button" id="validationConfirmBtn" class="btn-primary" style="background-color: #28a745;">
+                    Continuar
+                </button>
+                <button type="button" id="validationRetryBtn" class="btn-primary" style="background-color: #ff9800; display: none;">
+                    <i class="fas fa-redo"></i> Reintentar
+                </button>
+                <button type="button" class="btn-secondary" onclick="cerrarTodosFaceModales()" style="background-color: #6c757d; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay para Modales de Facial Recognition -->
+    <style>
+        .facial-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(3px);
+        }
+
+        .facial-modal-content {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .facial-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #f9f9f9;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .facial-modal-header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .facial-modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .facial-modal-close:hover {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .facial-modal-body {
+            padding: 20px;
+        }
+
+        .facial-instructions {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+            background-color: #e3f2fd;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .facial-camera-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .facial-camera-container video {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            height: auto;
+        }
+
+        .facial-camera-container canvas {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            pointer-events: none;
+        }
+
+        .facial-modal-footer {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            border-top: 1px solid #e0e0e0;
+            background-color: #f9f9f9;
+            border-radius: 0 0 15px 15px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        @media (max-width: 600px) {
+            .facial-modal-content {
+                width: 95%;
+                border-radius: 10px;
+            }
+
+            .facial-modal-header h2 {
+                font-size: 16px;
+            }
+
+            .facial-modal-body {
+                padding: 15px;
+            }
+
+            .facial-modal-footer {
+                padding: 12px 15px;
+                flex-direction: column;
+            }
+
+            .facial-modal-footer button {
+                width: 100%;
+            }
+
+            .facial-camera-container video {
+                max-width: 100% !important;
+            }
+        }
+    </style>
+
+    <!-- Face-API.js librería para reconocimiento facial (cargar sin async para asegurar disponibilidad) -->
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <script src="face-recognition.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
